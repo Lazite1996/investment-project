@@ -1,0 +1,12 @@
+<h2>Tasks</h2>
+
+<input [(ngModel)]="newTask.title" placeholder="Title">
+<input [(ngModel)]="newTask.description" placeholder="Description">
+<button (click)="add()">Add</button>
+
+<ul>
+  <li *ngFor="let t of tasks">
+    {{t.title}} - {{t.description}}
+    <button (click)="delete(t.id)">Delete</button>
+  </li>
+</ul>

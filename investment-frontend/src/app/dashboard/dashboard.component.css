@@ -1,0 +1,53 @@
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: #f4f4f4;
+}
+
+.logout {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.container {
+  display: flex;
+  gap: 30px;
+  padding: 20px;
+}
+
+.form, .tasks {
+  width: 50%;
+}
+
+.form input,
+.form textarea,
+.form select {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+}
+
+.task-card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.task-card button {
+  margin-right: 10px;
+}
+
+.delete {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+}

@@ -1,0 +1,38 @@
+<div class="topbar">
+  <h2>Task Manager Dashboard</h2>
+  <button class="logout" (click)="logout()">Logout</button>
+</div>
+
+<div class="container">
+
+  <!-- CREATE / EDIT FORM -->
+  <div class="form">
+    <h3>{{ editingTaskId ? 'Edit Task' : 'Create Task' }}</h3>
+
+    <input type="text" placeholder="Title" [(ngModel)]="title">
+    <textarea placeholder="Description (optional)" [(ngModel)]="description"></textarea>
+
+    <select [(ngModel)]="status">
+      <option value="PENDING">PENDING</option>
+      <option value="COMPLETED">COMPLETED</option>
+    </select>
+
+    <button *ngIf="!editingTaskId" (click)="createTask()">Create Task</button>
+    <button *ngIf="editingTaskId" (click)="updateTask()">Update Task</button>
+  </div>
+
+  <!-- TASK LIST -->
+  <div class="tasks">
+    <h3>Your Tasks</h3>
+
+    <div *ngFor="let task of tasks" class="task-card">
+      <h4>{{ task.title }}</h4>
+      <p>{{ task.description }}</p>
+      <p>Status: <strong>{{ task.status }}</strong></p>
+
+      <button (click)="editTask(task)">Edit</button>
+      <button class="delete" (click)="deleteTask(task.id)">Delete</button>
+    </div>
+  </div>
+
+</div>
